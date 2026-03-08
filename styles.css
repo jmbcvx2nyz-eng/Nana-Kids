@@ -1,0 +1,529 @@
+/* NANA KIDS — Rainbow style (visitation card inspiration) */
+:root {
+  /* Rainbow palette — same as typical visitation card */
+  --rainbow-red:     #E63946;
+  --rainbow-orange:  #F4A261;
+  --rainbow-yellow:  #E9C46A;
+  --rainbow-green:   #2A9D8F;
+  --rainbow-blue:    #457B9D;
+  --rainbow-indigo:  #5C4D7D;
+  --rainbow-violet:  #6A4C93;
+  --white:           #FFFBF7;
+  --cream:           #FFF8F0;
+  --soft-shadow:     0 4px 20px rgba(0, 0, 0, 0.08);
+  --card-radius:     24px;
+  --font-display:    'Fredoka', sans-serif;
+  --font-body:       'Quicksand', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: #2d2d2d;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Rainbow accent bars (like card borders) */
+.rainbow-bar {
+  height: 8px;
+  background: linear-gradient(
+    90deg,
+    var(--rainbow-red),
+    var(--rainbow-orange),
+    var(--rainbow-yellow),
+    var(--rainbow-green),
+    var(--rainbow-blue),
+    var(--rainbow-indigo),
+    var(--rainbow-violet)
+  );
+}
+
+.rainbow-bar--top { margin-bottom: 0; }
+.rainbow-bar--bottom { margin-top: 0; }
+
+/* Header — visitation card style */
+.header {
+  padding: 1.5rem 1.5rem 2rem;
+  text-align: center;
+}
+
+.header__card {
+  max-width: 420px;
+  margin: 0 auto 1.5rem;
+  padding: 1.75rem 2rem;
+  background: var(--white);
+  border-radius: var(--card-radius);
+  box-shadow: var(--soft-shadow);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+}
+
+.header__card::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: calc(var(--card-radius) + 3px);
+  padding: 3px;
+  background: linear-gradient(
+    135deg,
+    var(--rainbow-red),
+    var(--rainbow-orange),
+    var(--rainbow-yellow),
+    var(--rainbow-green),
+    var(--rainbow-blue),
+    var(--rainbow-violet)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.logo {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.logo__nana {
+  font-size: 2rem;
+  background: linear-gradient(
+    90deg,
+    var(--rainbow-red),
+    var(--rainbow-orange),
+    var(--rainbow-yellow)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.logo__kids {
+  font-size: 2rem;
+  background: linear-gradient(
+    90deg,
+    var(--rainbow-green),
+    var(--rainbow-blue),
+    var(--rainbow-violet)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.logo--small .logo__nana,
+.logo--small .logo__kids { font-size: 1.25rem; }
+
+.tagline {
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+  color: var(--rainbow-indigo);
+  font-weight: 600;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.nav a {
+  color: var(--rainbow-violet);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav a:hover {
+  background: linear-gradient(135deg, var(--rainbow-yellow), var(--rainbow-orange));
+  color: #1a1a1a;
+}
+
+/* Hero — big card feel */
+.hero {
+  padding: 2rem 1.5rem 4rem;
+  position: relative;
+}
+
+.hero__card {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  background: var(--white);
+  border-radius: var(--card-radius);
+  box-shadow: var(--soft-shadow);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+.hero__card::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: calc(var(--card-radius) + 3px);
+  padding: 3px;
+  background: linear-gradient(
+    135deg,
+    var(--rainbow-red),
+    var(--rainbow-orange),
+    var(--rainbow-yellow),
+    var(--rainbow-green),
+    var(--rainbow-blue),
+    var(--rainbow-violet)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  font-weight: 700;
+  margin: 0 0 1rem;
+  line-height: 1.15;
+}
+
+.hero__title-line--1 {
+  display: block;
+  background: linear-gradient(90deg, var(--rainbow-red), var(--rainbow-orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero__title-line--2 {
+  display: block;
+  background: linear-gradient(90deg, var(--rainbow-green), var(--rainbow-blue), var(--rainbow-violet));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero__text {
+  margin: 0 0 1.5rem;
+  color: #555;
+  font-size: 1.05rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.85rem 2rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn--rainbow {
+  background: linear-gradient(
+    90deg,
+    var(--rainbow-red),
+    var(--rainbow-orange),
+    var(--rainbow-yellow),
+    var(--rainbow-green),
+    var(--rainbow-blue),
+    var(--rainbow-violet)
+  );
+  color: var(--white);
+}
+
+.btn--rainbow:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 24px rgba(106, 76, 147, 0.35);
+}
+
+/* Decorative rainbow blobs */
+.hero__rainbow {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.hero__rainbow--left {
+  left: -60px;
+  top: 50%;
+  background: radial-gradient(circle, var(--rainbow-yellow), transparent);
+}
+
+.hero__rainbow--right {
+  right: -60px;
+  top: 30%;
+  background: radial-gradient(circle, var(--rainbow-violet), transparent);
+}
+
+/* Section titles */
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  text-align: center;
+  margin: 0 0 2rem;
+  background: linear-gradient(
+    90deg,
+    var(--rainbow-red),
+    var(--rainbow-orange),
+    var(--rainbow-yellow),
+    var(--rainbow-green),
+    var(--rainbow-blue),
+    var(--rainbow-violet)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Collections — small cards with rainbow stripe */
+.collections {
+  padding: 3rem 1.5rem 4rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.card {
+  padding: 2rem 1.5rem;
+  border-radius: var(--card-radius);
+  text-align: center;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--soft-shadow);
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.card__stripes {
+  position: absolute;
+  inset: 0;
+  opacity: 0.25;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 8px,
+    rgba(255,255,255,0.15) 8px,
+    rgba(255,255,255,0.15) 16px
+  );
+}
+
+.card h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  margin: 0 0 0.25rem;
+  position: relative;
+}
+
+.card p {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.95;
+  position: relative;
+}
+
+.card--red   { background: linear-gradient(145deg, var(--rainbow-red), #c22d3a); }
+.card--orange { background: linear-gradient(145deg, var(--rainbow-orange), #d4894a); }
+.card--yellow { background: linear-gradient(145deg, var(--rainbow-yellow), #c9a84e); color: #2d2d2d; }
+.card--green { background: linear-gradient(145deg, var(--rainbow-green), #238b80); }
+
+/* Shop — product grid */
+.shop {
+  padding: 3rem 1.5rem 4rem;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(233, 196, 106, 0.08) 50%,
+    transparent 100%
+  );
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.product {
+  background: var(--white);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  box-shadow: var(--soft-shadow);
+  text-align: center;
+  padding-bottom: 1.25rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+.product__img {
+  height: 200px;
+  margin-bottom: 1rem;
+}
+
+.product__img--1 {
+  background: linear-gradient(
+    180deg,
+    var(--rainbow-red) 0%,
+    var(--rainbow-orange) 20%,
+    var(--rainbow-yellow) 40%,
+    var(--rainbow-green) 60%,
+    var(--rainbow-blue) 80%,
+    var(--rainbow-violet) 100%
+  );
+}
+
+.product__img--2 {
+  background: linear-gradient(
+    135deg,
+    #ffb3ba,
+    #bae1ff,
+    #baffc9
+  );
+}
+
+.product__img--3 {
+  background: linear-gradient(
+    90deg,
+    var(--rainbow-red),
+    var(--rainbow-orange),
+    var(--rainbow-yellow),
+    var(--rainbow-green),
+    var(--rainbow-blue),
+    var(--rainbow-violet)
+  );
+}
+
+.product__img--4 {
+  background: linear-gradient(
+    180deg,
+    var(--rainbow-yellow),
+    var(--rainbow-orange)
+  );
+}
+
+.product h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  margin: 0 0 0.25rem;
+  color: #2d2d2d;
+}
+
+.product__price {
+  margin: 0;
+  font-weight: 700;
+  color: var(--rainbow-violet);
+  font-size: 1.1rem;
+}
+
+/* Contact — card with rainbow */
+.contact {
+  padding: 3rem 1.5rem 4rem;
+}
+
+.contact__card {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+  background: var(--white);
+  border-radius: var(--card-radius);
+  box-shadow: var(--soft-shadow);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact__rainbow {
+  height: 6px;
+  margin: 1.5rem 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--rainbow-red),
+    var(--rainbow-orange),
+    var(--rainbow-yellow),
+    var(--rainbow-green),
+    var(--rainbow-blue),
+    var(--rainbow-indigo),
+    var(--rainbow-violet)
+  );
+}
+
+.contact__card h2 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  margin: 0 0 0.5rem;
+  color: #2d2d2d;
+}
+
+.contact__card p {
+  margin: 0;
+  color: #555;
+}
+
+.contact__info {
+  font-size: 0.9rem;
+  color: var(--rainbow-indigo);
+  font-weight: 600;
+}
+
+/* Footer */
+.footer {
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background: var(--white);
+}
+
+.footer__inner {
+  padding-top: 1.5rem;
+}
+
+.footer p {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+@media (min-width: 640px) {
+  .hero__card { padding: 4rem 3rem; }
+  .cards { grid-template-columns: repeat(4, 1fr); }
+}
